@@ -1,0 +1,8 @@
+ALTER TABLE farmers
+  ADD COLUMN IF NOT EXISTS photo_path TEXT,
+  ADD COLUMN IF NOT EXISTS aadhaar_photo_path TEXT;
+
+ALTER TABLE plots
+  ADD COLUMN IF NOT EXISTS shape_type VARCHAR(20) DEFAULT 'polygon',
+  ADD COLUMN IF NOT EXISTS radius_meters DOUBLE PRECISION,
+  ADD COLUMN IF NOT EXISTS coordinates JSONB DEFAULT '[]'::jsonb;
