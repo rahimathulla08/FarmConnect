@@ -1,6 +1,11 @@
 // Signature storage. STORAGE=local (default, folder UPLOAD_DIR) or STORAGE=s3 (S3-compatible: AWS S3, Cloudflare R2, Backblaze B2).
 const fs=require('fs'),path=require('path');
-const UP=path.resolve(process.env.UPLOAD_DIR||'./uploads');
+// const UP=path.resolve(process.env.UPLOAD_DIR||'./uploads');
+const UPLOAD_DIR = process.env.VERCEL
+  ? '/tmp/uploads'
+  : path.join(__dirname, 'uploads');
+
+fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 if(process.env.STORAGE==='s3'){
   const {S3Client,PutObjectCommand,GetObjectCommand,DeleteObjectCommand}=require('@aws-sdk/client-s3');
   const s3=new S3Client({region:process.env.S3_REGION||'auto',endpoint:process.env.S3_ENDPOINT||undefined,forcePathStyle:!!process.env.S3_ENDPOINT,
